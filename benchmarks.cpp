@@ -3,24 +3,27 @@
     performance and timing of multiple algoirthms
 */
 #include "islands.h"
+#include <algorithm>
+#include <cmath>
+#include <cstddef>
 #include <cstdio>
 #include <cstdlib>
 #include <iostream>
 #include <iterator>
+#include <stdio.h>
 #include <string>
 
 using namespace std;
 
 // Timing macro, reference: CMPT295 Dr.Baker Labs
 #define TIMING_RESULT(RESULT_MS, CODE)                                                             \
-    500 do {                                                                                       \
+    do {                                                                                           \
         struct timespec start, end;                                                                \
         clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &start);                                           \
         CODE;                                                                                      \
         clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &end);                                             \
         RESULT_MS = ((end.tv_sec - start.tv_sec) + (end.tv_nsec - start.tv_nsec) / 1e9) * 1000;    \
-    }                                                                                              \
-    while (0)
+    } while (0)
 
 int perform_graph_traversal(const string name, Grid &g, size_t &peak) {
     if (name == "rec")
@@ -93,7 +96,42 @@ void run_test() {
     return;
 }
 
-int run_benchmarks(const string name, int size, int density, int reps) { return -1; }
+int run_benchmarks(const string name, int size, int density, int reps) {
+    Grid base = create_grid(size, size, density, 123456);
+
+    vector<double> times;
+    int islands = 0;
+    size_t peak = 0;
+
+    printf("Testing: %s with size %d, density %d, %d times.\n", name.c_str(), size, density, reps);
+
+    for (int i = 0; i < reps; i++) {
+        Grid g = base;
+
+        double ms;
+        TIMING_RESULT(ms, islands = perform_graph_traversal(name, g, peak));
+        times.push_back(ms);
+    }
+
+    if (islands < 0) {
+        printf("Something went wrong.\n");
+        return -1;
+    }
+
+    // Display results
+    printf("Individual results\n");
+    for (int i = 0; i < std::size(times); i++) {
+        printf("%s took %.8lf ms\n", name.c_str(), times[i]);
+    }
+
+    // Median res
+    sort(times.begin(), times.end());
+    double median = times[reps / 2];
+    printf("Median results for %s: %.8lf\n", name.c_str(), median);
+    printf("\n");
+
+    return 0;
+}
 
 int main(int argc, char *argv[]) {
     if (argc < 2) {
@@ -103,6 +141,7 @@ int main(int argc, char *argv[]) {
         exit(-1);
     }
 
+    printf("\n\n");
     string mode = argv[1];
 
     if (mode == "test")
