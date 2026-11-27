@@ -6,6 +6,7 @@ Reference: LeetCode & NeetCode
 #include "islands.h"
 #include <queue>
 #include <random>
+#include <vector>
 using namespace std;
 
 const int DIRS[4][2] = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
@@ -70,9 +71,48 @@ int count_dfs_recursive(Grid &g, size_t &peak) {
 }
 
 // DFS Iteratively
+int count_dfs_iterative(Grid &g, size_t &peak) {
+
+    int islands = 0;
+    peak = 0;
+    vector<int> stack;
+
+    for (int i = 0; i < g.w * g.h; i++) {
+        if (g.cells[i] == 0)
+            continue;
+
+        islands++;
+
+        g.cells[i] = 0;
+        stack.push_back(i);
+
+        while (!stack.empty()) {
+            if (stack.size() > peak)
+                peak = stack.size();
+
+            int cell = stack.back();
+            stack.pop_back();
+
+            int r = cell / g.w;
+            int c = cell % g.w;
+
+            for (int dir = 0; dir < 4; dir++) {
+                int dr = r + DIRS[dir][0];
+                int dc = c + DIRS[dir][1];
+                if (dr < 0 || dr >= g.h || dc < 0 || dc >= g.w)
+                    continue;
+                if (g.cells[dr * g.w + dc] == 1) {
+                    g.cells[dr * g.w + dc] = 0;
+                    stack.push_back(dr * g.w + dc);
+                }
+            }
+        }
+    }
+
+    return islands;
+}
 
 // BFS w/ Queue
-
 int count_bfs(Grid &g, size_t &peak) {
     queue<int> q;
 
