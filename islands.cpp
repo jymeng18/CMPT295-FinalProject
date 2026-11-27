@@ -1,3 +1,8 @@
+/*
+Desc: basic BFS/DFS soln implementations for Num of Islands Leetcode 121 problem
+Reference: LeetCode & NeetCode
+*/
+
 #include "islands.h"
 #include <queue>
 #include <random>
@@ -26,6 +31,43 @@ Grid create_grid(int w, int h, int density_percent, int seed) {
 }
 
 // Recursive DFS
+void fill_recursive(Grid &g, int r, int c, size_t depth, size_t &peak) {
+    if (r < 0 || r >= g.h || c < 0 || c >= g.w)
+        return;
+    if (g.cells[r * g.w + c] != 1)
+        return;
+
+    // mark visited
+    g.cells[r * g.w + c] = 0;
+
+    if (depth > peak)
+        peak = depth; // benchmarking info
+
+    for (int dir = 0; dir < 4; dir++) {
+        int dr = r + DIRS[dir][0];
+        int dc = c + DIRS[dir][1];
+
+        fill_recursive(g, dr, dc, depth + 1, peak);
+    }
+
+    return;
+}
+
+int count_dfs_recursive(Grid &g, size_t &peak) {
+    int islands = 0;
+    peak = 0;
+
+    for (int r = 0; r < g.h; r++) {
+        for (int c = 0; c < g.w; c++) {
+            if (g.cells[r * g.w + c] == 1) {
+                // run our dfs on it
+                islands++;
+                fill_recursive(g, r, c, 1, peak);
+            }
+        }
+    }
+    return islands;
+}
 
 // DFS Iteratively
 
