@@ -66,8 +66,8 @@ void run_test() {
     int sizes[3] = {1, 10, 100};
     int densities[5] = {0, 10, 50, 90, 100};
 
-    for (int s = 0; s < std::size(sizes); s++) {
-        for (int d = 0; d < std::size(densities); d++) {
+    for (size_t s = 0; s < std::size(sizes); s++) {
+        for (size_t d = 0; d < std::size(densities); d++) {
             Grid base = create_grid(sizes[s], sizes[s], densities[d], 1);
 
             // make some copies
@@ -120,7 +120,7 @@ int run_benchmarks(const string name, int size, int density, int reps) {
 
     // Display results
     printf("Individual results\n");
-    for (int i = 0; i < std::size(times); i++) {
+    for (size_t i = 0; i < std::size(times); i++) {
         printf("%s took %.8lf ms\n", name.c_str(), times[i]);
     }
 
