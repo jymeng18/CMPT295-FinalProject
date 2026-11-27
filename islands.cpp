@@ -133,6 +133,7 @@ int count_bfs(Grid &g, size_t &peak) {
             }
 
             int cell = q.front();
+            q.pop();
 
             int r = cell / g.w;
             int c = cell % g.w;
