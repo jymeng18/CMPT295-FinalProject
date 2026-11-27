@@ -25,13 +25,16 @@ using namespace std;
         RESULT_MS = ((end.tv_sec - start.tv_sec) + (end.tv_nsec - start.tv_nsec) / 1e9) * 1000;    \
     } while (0)
 
-int perform_graph_traversal(const string name, Grid &g, size_t &peak) {
+int perform_graph_traversal(const string name, Grid &g, size_t &peak, Grid2D *g2 = nullptr) {
     if (name == "rec")
         return count_dfs_recursive(g, peak);
     if (name == "dfs")
         return count_dfs_iterative(g, peak);
     if (name == "bfs")
         return count_bfs(g, peak);
+    if (name == "bfs2d" && g2 != nullptr) {
+        return count_bfs_2d(*g2, peak);
+    }
 
     return -1;
 }
@@ -107,6 +110,9 @@ int run_benchmarks(const string name, int size, int density, int reps) {
 
     for (int i = 0; i < reps; i++) {
         Grid g = base;
+        Grid2D g2 = to_grid2d(g);
+
+        // TODO: Add some bench mark tests for 2d bfs
 
         double ms;
         TIMING_RESULT(ms, islands = perform_graph_traversal(name, g, peak));

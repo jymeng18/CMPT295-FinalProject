@@ -31,6 +31,17 @@ Grid create_grid(int w, int h, int density_percent, int seed) {
     return g;
 }
 
+Grid2D to_grid2d(const Grid &g) {
+    Grid2D g2;
+    g2.w = g.w;
+    g2.h = g.h;
+    g2.cells.assign(g.h, vector<char>(g.w));
+    for (int r = 0; r < g.h; r++)
+        for (int c = 0; c < g.w; c++)
+            g2.cells[r][c] = g.cells[r * g.w + c];
+    return g2;
+}
+
 // Recursive DFS
 void fill_recursive(Grid &g, int r, int c, size_t depth, size_t &peak) {
     if (r < 0 || r >= g.h || c < 0 || c >= g.w)
@@ -154,5 +165,42 @@ int count_bfs(Grid &g, size_t &peak) {
         }
     }
 
+    return islands;
+}
+
+int count_bfs_2d(Grid2D &g, size_t &peak) {
+    peak = 0;
+    int islands = 0;
+    queue<pair<int, int>> q;
+
+    for (int i = 0; i < g.h; i++) {
+        for (int j = 0; j < g.w; j++) {
+            if (g.cells[i][j] == 0)
+                continue;
+
+            islands++;
+            g.cells[i][j] = 0;
+            q.push({i, j});
+
+            while (!q.empty()) {
+                if (q.size() > peak)
+                    peak = q.size();
+
+                pair<int, int> cur = q.front();
+                q.pop();
+
+                for (int d = 0; d < 4; d++) {
+                    int r = cur.first + DIRS[d][0];
+                    int c = cur.second + DIRS[d][1];
+                    if (r < 0 || r >= g.h || c < 0 || c >= g.w)
+                        continue;
+                    if (g.cells[r][c] == 1) {
+                        g.cells[r][c] = 0;
+                        q.push({r, c});
+                    }
+                }
+            }
+        }
+    }
     return islands;
 }
