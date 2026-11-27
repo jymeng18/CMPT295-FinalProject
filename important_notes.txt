@@ -1,0 +1,18 @@
+This file talks about some of the core decisions I made when conducting this experiment and analysis.
+
+
+1. Passing the 2D array to my graph traversal implementations by reference, while the
+implementations can work with a copy of the grid, it can be really expensive when size of grid is huge,
+and the function is copying the entire size to a local variable each time. (Ptr could have fixed too)
+
+2. All graph traversal solns are at their most optimal time complexity for their respective algorithm.
+Reference: LeetCode/Neetcode Number of Islands
+
+3. For memory, I used a vector<char> cells instead of vector<int> cells, because the grid holds only
+1 and 0, and char just so happens to work just fine, and can save a lot of memory.
+
+4. LeetCode tends to work with vector<vector<char>> grid, for the 2D Grid. I decided it would be
+smarter to work with it flattened out to a 1D array, due to better testing of memory locality.
+
+5. Stack overflow can happen very often with recursive DFS with large density and large grid size
+A way to fix it is ulimit -s <more memory>
