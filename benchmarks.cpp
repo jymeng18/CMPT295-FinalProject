@@ -53,10 +53,18 @@ void run_test() {
     //   0 0 1 0
     hand.cells = {1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0};
 
-    string names[3] = {"rec", "dfs", "bfs"};
-    for (int i = 0; i < 3; i++) {
+    string names[4] = {"rec", "dfs", "bfs", "bfs2d"};
+    for (size_t i = 0; i < std::size(names); i++) {
         Grid copy = hand;
-        int res = perform_graph_traversal(names[i], copy, peak);
+        int res;
+
+        if (names[i] == "bfs2d") {
+            Grid2D g2 = to_grid2d(copy);
+            res = count_bfs_2d(g2, peak);
+        } else {
+            res = perform_graph_traversal(names[i], copy, peak);
+        }
+
         if (res != 4) {
             printf("Test fails: %s expects 4 islands found, only found: %d\n", names[i].c_str(),
                    res);
@@ -78,14 +86,17 @@ void run_test() {
             Grid a = base;
             Grid b = base;
             Grid c = base;
+            Grid2D e = to_grid2d(base);
 
             int rec = perform_graph_traversal("rec", a, peak);
             int bfs = perform_graph_traversal("bfs", b, peak);
             int dfs = perform_graph_traversal("dfs", c, peak);
+            int bfs2d = perform_graph_traversal("bfs2d", a, peak, &e);
 
-            if (rec != bfs || bfs != dfs || rec != dfs) {
-                printf("Test failed: Size: %d, density: %d, results: %d %d %d\n", sizes[s],
-                       densities[d], rec, bfs, dfs);
+            if (rec != bfs || bfs != dfs || rec != dfs || bfs2d != bfs) {
+                printf("Test failed: Size: %d, density: %d, results: rec: %d bfs: %d dfs: %d "
+                       "bfs2d: %d\n",
+                       sizes[s], densities[d], rec, bfs, dfs, bfs2d);
                 failures++;
             }
         }
@@ -110,12 +121,18 @@ int run_benchmarks(const string name, int size, int density, int reps) {
 
     for (int i = 0; i < reps; i++) {
         Grid g = base;
-        Grid2D g2 = to_grid2d(g);
+        Grid2D g2;
+
+        if (name == "bfs2d") {
+            g2 = to_grid2d(g);
+        }
 
         // TODO: Add some bench mark tests for 2d bfs
 
         double ms;
-        TIMING_RESULT(ms, islands = perform_graph_traversal(name, g, peak));
+
+        // note: the &g2 is optional param for bfs2d, bad spaghetti code, maybe will change
+        TIMING_RESULT(ms, islands = perform_graph_traversal(name, g, peak, &g2));
         times.push_back(ms);
     }
 
