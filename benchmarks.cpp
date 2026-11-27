@@ -119,6 +119,12 @@ int run_benchmarks(const string name, int size, int density, int reps) {
 
     printf("Testing: %s with size %d, density %d, %d times.\n", name.c_str(), size, density, reps);
 
+    unsigned long long total_bytes = sizeof(base.cells) + base.cells.capacity() * sizeof(char);
+    unsigned long long kb = total_bytes / 1024;
+    unsigned long long mb = kb / 1000;
+
+    printf("Grid size using %llu bytes, %llu KB, %llu MB.\n", total_bytes, kb, mb);
+
     for (int i = 0; i < reps; i++) {
         Grid g = base;
         Grid2D g2;
@@ -126,8 +132,6 @@ int run_benchmarks(const string name, int size, int density, int reps) {
         if (name == "bfs2d") {
             g2 = to_grid2d(g);
         }
-
-        // TODO: Add some bench mark tests for 2d bfs
 
         double ms;
 
