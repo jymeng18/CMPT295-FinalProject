@@ -42,8 +42,9 @@ Grid size using 25000024 bytes, 24414 KB, 24 MB.
             28,831,695      cache-misses
 
 
-    Perf(branch mispredictions) - only performed on BFS, size = 5000, reps = 1
+    Perf(branch mispredictions) - size = 5000, reps = 1
 
+    BFS:
         Density 10:
             202,805,119      branches
             5,446,849      branch-misses
@@ -56,7 +57,18 @@ Grid size using 25000024 bytes, 24414 KB, 24 MB.
             669,581,055      branches
             9,195,752      branch-misses
 
+    DFS:
+        Density 10:
+            193,911,284      branches
+            5,370,223      branch-misses
 
+        Density 50
+            378,965,903      branches
+            26,838,719      branch-misses
+
+        Density 90:
+            576,972,853      branches
+            8,760,244      branch-misses
 
 
 // BFS flattened out 2D grid vs BFS actual 2d grid
