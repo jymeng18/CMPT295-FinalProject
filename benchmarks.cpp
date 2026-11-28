@@ -156,7 +156,8 @@ int run_benchmarks(const string name, uint64_t size, int64_t density, int64_t re
     // Median res
     sort(times.begin(), times.end());
     double median = times[reps / 2];
-    printf("Median results for %s: %.8lf\n", name.c_str(), median);
+    printf("Median results for %s: %.8lf ms\n", name.c_str(), median);
+    printf("Peak: %lu\n", peak);
     printf("\n");
 
     return 0;
