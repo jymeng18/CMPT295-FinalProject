@@ -1,21 +1,22 @@
+#include <cstdint>
 #include <vector>
 using namespace std;
 /*
     This is a flattened out 2d grid that will hold either "0" or "1" in each cell,
 */
 struct Grid {
-    int w;
-    int h;
+    int64_t w;
+    int64_t h;
     vector<char> cells;
 };
 
 struct Grid2D {
-    int w;
-    int h;
+    int64_t w;
+    int64_t h;
     vector<vector<char>> cells;
 };
 
-Grid create_grid(int w, int h, int density_percent, int seed);
+Grid create_grid(int64_t w, int64_t h, int density_percent, int seed);
 Grid2D to_grid2d(const Grid &g);
 
 // peak is for trakcing largest stack/queue sizes seen, mainly for benchmark data

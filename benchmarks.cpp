@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <iostream>
@@ -110,14 +111,15 @@ void run_test() {
     return;
 }
 
-int run_benchmarks(const string name, int size, int density, int reps) {
+int run_benchmarks(const string name, uint64_t size, int64_t density, int64_t reps) {
     Grid base = create_grid(size, size, density, 123456);
 
     vector<double> times;
     int islands = 0;
     size_t peak = 0;
 
-    printf("Testing: %s with size %d, density %d, %d times.\n", name.c_str(), size, density, reps);
+    printf("Testing: %s with size %lu, density %lu, %lu times.\n", name.c_str(), size, density,
+           reps);
 
     unsigned long long total_bytes = sizeof(base.cells) + base.cells.capacity() * sizeof(char);
     unsigned long long kb = total_bytes / 1024;
@@ -176,9 +178,9 @@ int main(int argc, char *argv[]) {
 
     if (mode == "run" && argc == 6) {
         string name = argv[2];
-        int size = atoi(argv[3]);
-        int density = atoi(argv[4]);
-        int reps = atoi(argv[5]);
+        uint64_t size = atoi(argv[3]);
+        uint64_t density = atoi(argv[4]);
+        uint64_t reps = atoi(argv[5]);
 
         return run_benchmarks(name, size, density, reps);
     }

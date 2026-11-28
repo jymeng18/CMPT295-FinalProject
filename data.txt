@@ -1,0 +1,31 @@
+// COMPARING BFS2D vs BFS flattened out
+
+Testing: bfs with size 10000, density 65, 10 times.
+Grid size using 100000024 bytes, 97656 KB, 97 MB.
+Individual results
+bfs took 5676.44571700 ms
+bfs took 5636.46892700 ms
+bfs took 5594.96209900 ms
+bfs took 5748.15426900 ms
+bfs took 5566.08473600 ms
+bfs took 5644.96238700 ms
+bfs took 5517.94128300 ms
+bfs took 5630.06332700 ms
+bfs took 5535.69002100 ms
+bfs took 5536.66162900 ms
+Median results for bfs: 5630.06332700
+
+Testing: bfs2d with size 10000, density 65, 10 times.
+Grid size using 100000024 bytes, 97656 KB, 97 MB.
+Individual results
+bfs2d took 6145.15954000 ms
+bfs2d took 6019.69317100 ms
+bfs2d took 6108.47725400 ms
+bfs2d took 6060.88307700 ms
+bfs2d took 6134.51726200 ms
+bfs2d took 6063.15603400 ms
+bfs2d took 6075.43205400 ms
+bfs2d took 6145.69126600 ms
+bfs2d took 6112.86287800 ms
+bfs2d took 6114.72702900 ms
+Median results for bfs2d: 6112.86287800

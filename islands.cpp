@@ -4,6 +4,7 @@ Reference: LeetCode & NeetCode
 */
 
 #include "islands.h"
+#include <cstdint>
 #include <queue>
 #include <random>
 #include <vector>
@@ -11,7 +12,7 @@ using namespace std;
 
 const int DIRS[4][2] = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
 
-Grid create_grid(int w, int h, int density_percent, int seed) {
+Grid create_grid(int64_t w, int64_t h, int density_percent, int seed) {
     Grid g;
     g.w = w;
     g.h = h;
