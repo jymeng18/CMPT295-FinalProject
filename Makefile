@@ -16,6 +16,8 @@ test: all
 	./bench_O1 test
 	./bench_O3 test
 
+asm: islands.cpp islands.h
+	g++ $(CXXFLAGS) -O3 -S -o islands_O3.s islands.cpp
 
 clean:
 	rm -f bench_O0 bench_O1 bench_O3 islands_O3.s results.csv

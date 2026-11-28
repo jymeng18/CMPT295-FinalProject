@@ -1,31 +1,136 @@
-// COMPARING BFS2D vs BFS flattened out
+// DFS vs BFS
+Density 50, 90 - Size n = 5000, reps = 10
+Grid size using 25000024 bytes, 24414 KB, 24 MB.
 
-Testing: bfs with size 10000, density 65, 10 times.
-Grid size using 100000024 bytes, 97656 KB, 97 MB.
-Individual results
-bfs took 5676.44571700 ms
-bfs took 5636.46892700 ms
-bfs took 5594.96209900 ms
-bfs took 5748.15426900 ms
-bfs took 5566.08473600 ms
-bfs took 5644.96238700 ms
-bfs took 5517.94128300 ms
-bfs took 5630.06332700 ms
-bfs took 5535.69002100 ms
-bfs took 5536.66162900 ms
-Median results for bfs: 5630.06332700
+    O0 optimization
 
-Testing: bfs2d with size 10000, density 65, 10 times.
-Grid size using 100000024 bytes, 97656 KB, 97 MB.
-Individual results
-bfs2d took 6145.15954000 ms
-bfs2d took 6019.69317100 ms
-bfs2d took 6108.47725400 ms
-bfs2d took 6060.88307700 ms
-bfs2d took 6134.51726200 ms
-bfs2d took 6063.15603400 ms
-bfs2d took 6075.43205400 ms
-bfs2d took 6145.69126600 ms
-bfs2d took 6112.86287800 ms
-bfs2d took 6114.72702900 ms
-Median results for bfs2d: 6112.86287800
+        Density 50:
+        Median results for rec: 542.02167700 ms , Peak = 296
+        Median results for dfs: 869.86523000 ms , Peak = 91
+        Median results for bfs: 994.71863600 ms , Peak = 27
+
+        Density 90:
+        Median results for rec: 912.21952600 ms Peak = 12899385
+        Median results for dfs: 1400.73038100 ms Peak = 8066600
+        Median results for bfs: 1598.16453400 ms  Peak = 4795
+
+
+    03 optimization:
+
+        Density 50:
+        Median results for rec: 241.18965600 ms
+        Median results for dfs: 225.30550200 ms
+        Median results for bfs: 242.23248400 ms
+
+        Density 90:
+        Median results for rec: 313.07545500 ms
+        Median results for dfs: 260.61592800 ms
+        Median results for bfs: 288.18944700 ms
+
+    Perf (cache-misses) size = 5000, density = 90:
+
+        BFS:
+        142,577,340      cache-references
+            6,667,517      cache-misses
+
+        DFS:
+            35,084,546      cache-references
+            8,588,414      cache-misses
+
+        DFS-Rec:
+            41,360,964      cache-references
+            28,831,695      cache-misses
+
+
+    Perf(branch mispredictions) - only performed on BFS, size = 5000, reps = 1
+
+        Density 10:
+            202,805,119      branches
+            5,446,849      branch-misses
+
+        Density 50:
+            436,395,858      branches
+            27,628,563      branch-misses
+
+        Density 90:
+            669,581,055      branches
+            9,195,752      branch-misses
+
+
+
+
+// BFS flattened out 2D grid vs BFS actual 2d grid
+
+Density 50, O3 compilation, reps = 10
+
+    Size = 100:
+        Median results for bfs2d: 0.22493500 ms
+        Median results for bfs: 0.14790800 ms
+
+    Size = 500:
+        Median results for bfs2d: 2.19560300 ms
+        Median results for bfs: 3.35756200 ms
+
+    Size = 1000:
+        Median results for bfs2d: 8.72737900 ms
+        Median results for bfs: 13.33398500 ms
+
+    Size = 3000:
+        Median results for bfs2d: 80.60975000 ms
+        Median results for bfs: 123.99386700 ms
+
+    Size = 5000:
+        Median results for bfs2d: 221.10382900 ms
+        Median results for bfs: 334.82341100 ms
+
+    Size = 10000:
+        Median results for bfs2d: 891.29614700 ms
+        Median results for bfs: 1348.32856800 ms
+
+
+    Density 90, O3 compilation, reps = 10
+
+    Size = 100:
+        Median results for bfs2d: 0.08880000 ms
+        Median results for bfs: 0.16097700 ms
+
+    Size = 500:
+        Median results for bfs2d: 4.03190600 ms
+        Median results for bfs: 4.19700300 ms
+
+    Size = 1000:
+        Median results for bfs2d: 9.56999900 ms
+        Median results for bfs: 16.72561000 ms
+
+    Size = 3000:
+        Median results for bfs2d: 102.91923100 ms
+        Median results for bfs: 166.53696100 ms
+
+    Size = 5000:
+        Median results for bfs2d: 298.22249500 ms
+        Median results for bfs: 489.03107100 ms
+
+    Size = 10000:
+        Median results for bfs2d: 1203.18077500 ms
+        Median results for bfs: 1972.64296900 ms
+
+    // Perf data , size = 5000, density = 90, reps = 1
+
+    bfs2d:
+
+       194,874,523      cache-references
+         5,579,843      cache-misses
+       639,737,254      branches
+         9,480,643      branch-misses
+
+    bfs:
+
+       144,150,543      cache-references
+         4,192,184      cache-misses
+       669,367,847      branches
+         9,192,270      branch-misses
+
+
+
+
+
