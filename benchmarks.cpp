@@ -174,8 +174,17 @@ int main(int argc, char *argv[]) {
     printf("\n\n");
     string mode = argv[1];
 
-    if (mode == "test")
+    if (mode == "test" && argc == 2) {
         run_test();
+        return 0;
+    }
+
+    if (argc < 6) {
+        printf("Not enough arguments passed.\n");
+        printf("Ex usage1: %s <mode> <algorithm> <size> <density> <reps>\n", argv[0]);
+        printf("Ex usage2: %s test\n", argv[0]);
+        exit(-1);
+    }
 
     if (mode == "run" && argc == 6) {
         string name = argv[2];
